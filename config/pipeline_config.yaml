@@ -1,0 +1,33 @@
+project:
+  name: "FungiProt-AI"
+  root_dir: "/data/kanaka/ritesh/FungiProt-AI"
+  target_organism: "Magnaporthe oryzae"
+
+resources:
+  cpu_threads: 16          # Caps CPU usage politely on the 64-core shared server
+  gpu_device: "cuda:0"
+  torch_cache: "/data/kanaka/ritesh/.cache/torch"
+
+databases:
+  swissprot_fungi_fasta: "databases/uniprot/uniprot_sprot_fungi.fasta"
+  swissprot_fungi_tsv: "databases/uniprot/uniprot_sprot_fungi_annotations.tsv"
+  blast_db: "databases/uniprot/sprot_fungi_blastdb"
+  mmseqs_db: "databases/uniprot/sprot_fungi_mmseqsdb"
+  pfam_hmm: "databases/pfam/Pfam-A.hmm"
+  go_obo: "databases/go/go-basic.obo"
+  pfam2go: "databases/go/pfam2go"
+  phibase_json: "databases/phibase/phi-base_v5.0/phi-base_v5.0.json"
+
+thresholds:
+  blast_evalue: 1.0e-5
+  blast_max_targets: 10
+  hmmer_evalue: 1.0e-3
+  mmseqs_min_seq_id: 0.40  # 40% identity clustering for leak-free train/test splits
+  mmseqs_coverage: 0.80
+
+esm2:
+  model_name: "esm2_t33_650M_UR50D"
+  embedding_dim: 1280
+  max_window_len: 1022
+  window_stride: 512
+  batch_size: 16

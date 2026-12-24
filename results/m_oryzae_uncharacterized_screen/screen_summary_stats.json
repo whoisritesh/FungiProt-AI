@@ -1,0 +1,21 @@
+{
+  "total_uncharacterized_analyzed": 4068,
+  "novel_without_swissprot_hit": 3815,
+  "high_effector_candidates_ge_0_50": 140,
+  "putative_cys_rich_secreted_candidates": 37,
+  "localization_breakdown": {
+    "Nucleus": 1466,
+    "Membrane": 1059,
+    "Secreted": 627,
+    "Cytoplasm": 461,
+    "Mitochondrion": 451,
+    "ER_Golgi": 4
+  },
+  "effector_tier_breakdown": {
+    "Low / Non-Effector": 3728,
+    "Moderate / Secreted": 163,
+    "High Effector Candidate": 140,
+    "Putative Cys-Rich Secreted Candidate": 37
+  },
+  "elapsed_seconds": 4109.3
+}

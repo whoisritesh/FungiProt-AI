@@ -1,0 +1,60 @@
+{
+  "model1_xgboost_lr": {
+    "effector": {
+      "auroc": 0.9608515301613879,
+      "auprc": 0.38827320921382735,
+      "positives": 180
+    },
+    "localization": {
+      "macro_f1": 0.7137452344242557,
+      "classes": [
+        "Cytoplasm",
+        "ER_Golgi",
+        "Membrane",
+        "Mitochondrion",
+        "Nucleus",
+        "Secreted"
+      ]
+    },
+    "go_predictor": {
+      "micro_f1_at_0_5": 0.5435599590023915,
+      "num_terms": 50
+    }
+  },
+  "model2_pytorch_mlp": {
+    "effector": {
+      "auroc": 0.8618689247011767,
+      "auprc": 0.3196633662680858,
+      "positives": 180
+    },
+    "localization": {
+      "macro_f1": 0.7741124020140863,
+      "classes": [
+        "Cytoplasm",
+        "ER_Golgi",
+        "Membrane",
+        "Mitochondrion",
+        "Nucleus",
+        "Secreted"
+      ]
+    },
+    "go_predictor": {
+      "micro_f1_at_0_5": 0.6081621765804215,
+      "num_terms": 50
+    }
+  },
+  "unseen_protein_comparison": {
+    "G4MM30": {
+      "model1_xgb_loc": "Secreted (99.56%)",
+      "model2_mlp_loc": "Secreted (99.67%)",
+      "model1_xgb_effector_prob": 0.5418,
+      "model2_mlp_effector_prob": 0.5326
+    },
+    "A4QPR8": {
+      "model1_xgb_loc": "Secreted (99.36%)",
+      "model2_mlp_loc": "Secreted (99.90%)",
+      "model1_xgb_effector_prob": 0.1243,
+      "model2_mlp_effector_prob": 0.4601
+    }
+  }
+}

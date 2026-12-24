@@ -1,0 +1,22 @@
+{
+  "effector": {
+    "auroc": 0.8618689247011767,
+    "auprc": 0.3196633662680858,
+    "positives": 180
+  },
+  "localization": {
+    "macro_f1": 0.7741124020140863,
+    "classes": [
+      "Cytoplasm",
+      "ER_Golgi",
+      "Membrane",
+      "Mitochondrion",
+      "Nucleus",
+      "Secreted"
+    ]
+  },
+  "go_predictor": {
+    "micro_f1_at_0_5": 0.6081621765804215,
+    "num_terms": 50
+  }
+}

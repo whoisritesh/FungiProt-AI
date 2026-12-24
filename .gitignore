@@ -1,0 +1,24 @@
+# Heavy databases, embeddings, cached models & logs
+databases/
+embeddings/
+features/
+data/raw/*.fasta
+data/processed/
+logs/
+*.log
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# Trained model binaries (>100 MB exceeds GitHub limit)
+models/*.joblib
+model2/*.joblib
+ensemble_model/*.joblib
+
+# Keep large HTML reports out of git history (keep CSV & JSON summaries)
+results/**/FungiProt_Report.html
+results/**/Top_Candidates_Report.html
+results/**/query_*.tsv
+results/**/query_*.domtblout
+results/**/query_*.fasta

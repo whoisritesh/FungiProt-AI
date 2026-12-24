@@ -1,0 +1,11 @@
+torch
+fair-esm
+xgboost
+scikit-learn
+joblib
+biopython
+numpy
+pandas
+pyarrow
+streamlit
+plotly

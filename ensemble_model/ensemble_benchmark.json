@@ -1,0 +1,28 @@
+{
+  "effector": {
+    "weight_model1_xgb": 0.925,
+    "weight_model2_mlp": 0.075,
+    "model1_auroc": 0.9622,
+    "model2_auroc": 0.8619,
+    "ensemble_auroc": 0.9604,
+    "model1_auprc": 0.3668,
+    "model2_auprc": 0.3197,
+    "ensemble_auprc": 0.3716
+  },
+  "localization": {
+    "weight_model1_xgb": 0.535,
+    "weight_model2_mlp": 0.465,
+    "model1_macro_f1": 0.7094,
+    "model2_macro_f1": 0.7741,
+    "ensemble_macro_f1": 0.7796
+  },
+  "go_predictor": {
+    "weight_model1_lr": 0.315,
+    "weight_model2_mlp": 0.685,
+    "model1_micro_f1": 0.5458,
+    "model2_micro_f1": 0.6082,
+    "ensemble_micro_f1": 0.6161
+  },
+  "model1_dir": "models",
+  "model2_dir": "model2"
+}
