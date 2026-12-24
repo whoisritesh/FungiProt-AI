@@ -1,0 +1,11 @@
+protein_id,length,cys_percent,predicted_localization,loc_confidence,effector_prob,effector_call,top_blast_homolog,pfam_domains
+G4MMM5_NovelEffector,72,2.78,Secreted,0.9968,0.8415,High Effector Candidate,No Swiss-Prot hit,None
+G4N6S9_MoCEP3_Effector,125,4.8,Secreted,0.9974,0.7828,High Effector Candidate,No Swiss-Prot hit,MoCEP3
+G4MM30_MAX_Effector,76,3.95,Secreted,0.9958,0.5039,High Effector Candidate,No Swiss-Prot hit,MAX_effector
+A4QPR8_CysRich_Secreted,156,7.69,Secreted,0.9962,0.1193,Putative Cys-Rich Secreted Candidate,No Swiss-Prot hit,None
+G4MXK2_Nucleus_Slp1Ctrl,593,1.18,Nucleus,0.971,0.0719,Low / Non-Effector,sp|P78972|SLP1_SCHPO WD repeat-containing protein slp1 OS=Schizosaccha,WD40_CDC20-Fz;Beta-prop_THOC3;Beta-prop_WDR3_1st;Beta-prop_WDR5;Beta-prop_IFT122_1st;Beta-prop_EML_2;WD40;WD40_Prp19;WD40_WDHD1_1st;ANAPC4_WD40;Beta-prop_TEP1_2nd;Beta-prop_WDR3_2nd;WDR55;Beta-prop_WDR19_1st;WD40_Gbeta;Beta-prop_WDR36-Utp21_1st;EIF3I;Beta-prop_CAF1B_HIR1;Beta-prop_EML;DSE1_N;Beta-prop_Aladin;Beta-prop_WDR36-Utp21_2nd;Beta-prop_NOL10_N;WD40_MABP1-WDR62_2nd;Beta-prop_IFT140_1st;Beta-prop_RIG_2nd;WD40_MABP1-WDR62_1st;Beta-prop_VPS8;eIF2A;CFAP251_N;WDR90_beta-prop_4th;Beta-prop_WDR90_POC16_2nd;Beta-prop_WDR35_TULP_N;NBCH_WD40;Beta-prop_HPS5;Beta-prop_WDR41
+A0A151V4P2_Novel_Unchar,131,4.58,Mitochondrion,0.3795,0.0531,Low / Non-Effector,No Swiss-Prot hit,None
+G4MPS4_Mitochondrion,536,0.37,Mitochondrion,0.995,0.0759,Low / Non-Effector,"sp|C4QX80|PSD1_KOMPG Phosphatidylserine decarboxylase proenzyme 1, mit",PS_Dcarbxylase
+G4N2J8_Membrane,408,0.74,Membrane,0.9931,0.0751,Low / Non-Effector,No Swiss-Prot hit,MFS_1
+A4RM80_Cytoplasm,231,0.43,Nucleus,0.9723,0.0619,Low / Non-Effector,sp|A4RM80|ENOPH_PYRO7 Enolase-phosphatase E1 OS=Pyricularia oryzae (st,Hydrolase
+A4R2N5_ER_Golgi,149,2.68,Membrane,0.991,0.0761,Low / Non-Effector,sp|A4R2N5|TVP18_PYRO7 Golgi apparatus membrane protein TVP18 OS=Pyricu,Cg6151-P

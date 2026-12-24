@@ -1,0 +1,1475 @@
+[
+  {
+    "protein_id": "G4MMM5_NovelEffector",
+    "length": 72,
+    "cys_percent": 2.78,
+    "predicted_localization": "Secreted",
+    "localization_confidence": 0.9968,
+    "localization_probabilities": {
+      "Cytoplasm": 0.0005,
+      "ER_Golgi": 0.0,
+      "Membrane": 0.0015,
+      "Mitochondrion": 0.0006,
+      "Nucleus": 0.0006,
+      "Secreted": 0.9968
+    },
+    "effector_probability": 0.8415,
+    "effector_classification": "High Effector Candidate",
+    "top_blast_hit": null,
+    "pfam_domains": [],
+    "evidence_go_terms": [],
+    "ml_go_terms": [
+      {
+        "go_id": "GO:0005576",
+        "name": "extracellular region",
+        "aspect": "cellular_component",
+        "score": 0.9989,
+        "source": "Ensemble (XGBoost/LR + PyTorch MLP)"
+      }
+    ]
+  },
+  {
+    "protein_id": "G4N6S9_MoCEP3_Effector",
+    "length": 125,
+    "cys_percent": 4.8,
+    "predicted_localization": "Secreted",
+    "localization_confidence": 0.9974,
+    "localization_probabilities": {
+      "Cytoplasm": 0.0018,
+      "ER_Golgi": 0.0,
+      "Membrane": 0.0005,
+      "Mitochondrion": 0.0001,
+      "Nucleus": 0.0002,
+      "Secreted": 0.9974
+    },
+    "effector_probability": 0.7828,
+    "effector_classification": "High Effector Candidate",
+    "top_blast_hit": null,
+    "pfam_domains": [
+      {
+        "pfam_acc": "PF32824",
+        "pfam_name": "MoCEP3",
+        "region": "36-83",
+        "evalue": 3.9e-31,
+        "description": "MoCEP3 effector protein"
+      }
+    ],
+    "evidence_go_terms": [],
+    "ml_go_terms": [
+      {
+        "go_id": "GO:0005576",
+        "name": "extracellular region",
+        "aspect": "cellular_component",
+        "score": 0.8964,
+        "source": "Ensemble (XGBoost/LR + PyTorch MLP)"
+      }
+    ]
+  },
+  {
+    "protein_id": "G4MM30_MAX_Effector",
+    "length": 76,
+    "cys_percent": 3.95,
+    "predicted_localization": "Secreted",
+    "localization_confidence": 0.9958,
+    "localization_probabilities": {
+      "Cytoplasm": 0.0004,
+      "ER_Golgi": 0.0015,
+      "Membrane": 0.0018,
+      "Mitochondrion": 0.0003,
+      "Nucleus": 0.0001,
+      "Secreted": 0.9958
+    },
+    "effector_probability": 0.5039,
+    "effector_classification": "High Effector Candidate",
+    "top_blast_hit": null,
+    "pfam_domains": [
+      {
+        "pfam_acc": "PF23364",
+        "pfam_name": "MAX_effector",
+        "region": "16-76",
+        "evalue": 4e-40,
+        "description": "MAX effector"
+      }
+    ],
+    "evidence_go_terms": [],
+    "ml_go_terms": [
+      {
+        "go_id": "GO:0005576",
+        "name": "extracellular region",
+        "aspect": "cellular_component",
+        "score": 0.9624,
+        "source": "Ensemble (XGBoost/LR + PyTorch MLP)"
+      }
+    ]
+  },
+  {
+    "protein_id": "A4QPR8_CysRich_Secreted",
+    "length": 156,
+    "cys_percent": 7.69,
+    "predicted_localization": "Secreted",
+    "localization_confidence": 0.9962,
+    "localization_probabilities": {
+      "Cytoplasm": 0.0009,
+      "ER_Golgi": 0.0,
+      "Membrane": 0.0023,
+      "Mitochondrion": 0.0003,
+      "Nucleus": 0.0003,
+      "Secreted": 0.9962
+    },
+    "effector_probability": 0.1193,
+    "effector_classification": "Putative Cys-Rich Secreted Candidate",
+    "top_blast_hit": null,
+    "pfam_domains": [],
+    "evidence_go_terms": [],
+    "ml_go_terms": []
+  },
+  {
+    "protein_id": "G4MXK2_Nucleus_Slp1Ctrl",
+    "length": 593,
+    "cys_percent": 1.18,
+    "predicted_localization": "Nucleus",
+    "localization_confidence": 0.971,
+    "localization_probabilities": {
+      "Cytoplasm": 0.0155,
+      "ER_Golgi": 0.0,
+      "Membrane": 0.0081,
+      "Mitochondrion": 0.005,
+      "Nucleus": 0.971,
+      "Secreted": 0.0003
+    },
+    "effector_probability": 0.0719,
+    "effector_classification": "Low / Non-Effector",
+    "top_blast_hit": {
+      "protein_id": "G4MXK2_Nucleus_Slp1Ctrl",
+      "sseqid": "sp|P78972|SLP1_SCHPO",
+      "pident": 63.231,
+      "length": 359,
+      "mismatch": 126,
+      "gapopen": 3,
+      "qstart": 212,
+      "qend": 568,
+      "sstart": 113,
+      "send": 467,
+      "evalue": 1.59e-171,
+      "bitscore": 496,
+      "stitle": "sp|P78972|SLP1_SCHPO WD repeat-containing protein slp1 OS=Schizosaccharomyces pombe (strain 972 / ATCC 24843) OX=284812 GN=slp1 PE=1 SV=1",
+      "hit_accession": "P78972"
+    },
+    "pfam_domains": [
+      {
+        "pfam_acc": "PF24807",
+        "pfam_name": "WD40_CDC20-Fz",
+        "region": "274-564",
+        "evalue": 3e-120,
+        "description": "CDC20/Fizzy WD40 domain"
+      },
+      {
+        "pfam_acc": "PF25174",
+        "pfam_name": "Beta-prop_THOC3",
+        "region": "296-440",
+        "evalue": 1.1e-39,
+        "description": "THOC3 beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF25174",
+        "pfam_name": "Beta-prop_THOC3",
+        "region": "405-512",
+        "evalue": 1.1e-39,
+        "description": "THOC3 beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF25174",
+        "pfam_name": "Beta-prop_THOC3",
+        "region": "516-566",
+        "evalue": 1.1e-39,
+        "description": "THOC3 beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF25173",
+        "pfam_name": "Beta-prop_WDR3_1st",
+        "region": "296-435",
+        "evalue": 4.5e-34,
+        "description": "WDR3 first beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF25173",
+        "pfam_name": "Beta-prop_WDR3_1st",
+        "region": "391-566",
+        "evalue": 4.5e-34,
+        "description": "WDR3 first beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF25175",
+        "pfam_name": "Beta-prop_WDR5",
+        "region": "299-466",
+        "evalue": 6.9e-34,
+        "description": "WDR5 beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF25175",
+        "pfam_name": "Beta-prop_WDR5",
+        "region": "402-566",
+        "evalue": 6.9e-34,
+        "description": "WDR5 beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF23381",
+        "pfam_name": "Beta-prop_IFT122_1st",
+        "region": "297-382",
+        "evalue": 4e-31,
+        "description": "IFT122 first beta-propeller"
+      },
+      {
+        "pfam_acc": "PF23381",
+        "pfam_name": "Beta-prop_IFT122_1st",
+        "region": "399-573",
+        "evalue": 4e-31,
+        "description": "IFT122 first beta-propeller"
+      },
+      {
+        "pfam_acc": "PF23414",
+        "pfam_name": "Beta-prop_EML_2",
+        "region": "296-464",
+        "evalue": 5.3e-25,
+        "description": "Echinoderm microtubule-associated protein second beta-propeller"
+      },
+      {
+        "pfam_acc": "PF23414",
+        "pfam_name": "Beta-prop_EML_2",
+        "region": "455-568",
+        "evalue": 5.3e-25,
+        "description": "Echinoderm microtubule-associated protein second beta-propeller"
+      },
+      {
+        "pfam_acc": "PF00400",
+        "pfam_name": "WD40",
+        "region": "291-308",
+        "evalue": 1.5e-24,
+        "description": "WD domain, G-beta repeat"
+      },
+      {
+        "pfam_acc": "PF00400",
+        "pfam_name": "WD40",
+        "region": "323-351",
+        "evalue": 1.5e-24,
+        "description": "WD domain, G-beta repeat"
+      },
+      {
+        "pfam_acc": "PF00400",
+        "pfam_name": "WD40",
+        "region": "357-377",
+        "evalue": 1.5e-24,
+        "description": "WD domain, G-beta repeat"
+      },
+      {
+        "pfam_acc": "PF00400",
+        "pfam_name": "WD40",
+        "region": "399-434",
+        "evalue": 1.5e-24,
+        "description": "WD domain, G-beta repeat"
+      },
+      {
+        "pfam_acc": "PF00400",
+        "pfam_name": "WD40",
+        "region": "444-480",
+        "evalue": 1.5e-24,
+        "description": "WD domain, G-beta repeat"
+      },
+      {
+        "pfam_acc": "PF00400",
+        "pfam_name": "WD40",
+        "region": "494-523",
+        "evalue": 1.5e-24,
+        "description": "WD domain, G-beta repeat"
+      },
+      {
+        "pfam_acc": "PF00400",
+        "pfam_name": "WD40",
+        "region": "532-564",
+        "evalue": 1.5e-24,
+        "description": "WD domain, G-beta repeat"
+      },
+      {
+        "pfam_acc": "PF24814",
+        "pfam_name": "WD40_Prp19",
+        "region": "309-371",
+        "evalue": 3e-23,
+        "description": "Prp19 WD40 domain"
+      },
+      {
+        "pfam_acc": "PF24814",
+        "pfam_name": "WD40_Prp19",
+        "region": "377-512",
+        "evalue": 3e-23,
+        "description": "Prp19 WD40 domain"
+      },
+      {
+        "pfam_acc": "PF24814",
+        "pfam_name": "WD40_Prp19",
+        "region": "447-573",
+        "evalue": 3e-23,
+        "description": "Prp19 WD40 domain"
+      },
+      {
+        "pfam_acc": "PF24817",
+        "pfam_name": "WD40_WDHD1_1st",
+        "region": "285-375",
+        "evalue": 6.3e-23,
+        "description": "WDHD1 first WD40 domain"
+      },
+      {
+        "pfam_acc": "PF24817",
+        "pfam_name": "WD40_WDHD1_1st",
+        "region": "404-465",
+        "evalue": 6.3e-23,
+        "description": "WDHD1 first WD40 domain"
+      },
+      {
+        "pfam_acc": "PF24817",
+        "pfam_name": "WD40_WDHD1_1st",
+        "region": "470-509",
+        "evalue": 6.3e-23,
+        "description": "WDHD1 first WD40 domain"
+      },
+      {
+        "pfam_acc": "PF24817",
+        "pfam_name": "WD40_WDHD1_1st",
+        "region": "530-571",
+        "evalue": 6.3e-23,
+        "description": "WDHD1 first WD40 domain"
+      },
+      {
+        "pfam_acc": "PF12894",
+        "pfam_name": "ANAPC4_WD40",
+        "region": "318-375",
+        "evalue": 3.1e-18,
+        "description": "Anaphase-promoting complex subunit 4 WD40 domain"
+      },
+      {
+        "pfam_acc": "PF12894",
+        "pfam_name": "ANAPC4_WD40",
+        "region": "393-458",
+        "evalue": 3.1e-18,
+        "description": "Anaphase-promoting complex subunit 4 WD40 domain"
+      },
+      {
+        "pfam_acc": "PF12894",
+        "pfam_name": "ANAPC4_WD40",
+        "region": "443-502",
+        "evalue": 3.1e-18,
+        "description": "Anaphase-promoting complex subunit 4 WD40 domain"
+      },
+      {
+        "pfam_acc": "PF12894",
+        "pfam_name": "ANAPC4_WD40",
+        "region": "532-570",
+        "evalue": 3.1e-18,
+        "description": "Anaphase-promoting complex subunit 4 WD40 domain"
+      },
+      {
+        "pfam_acc": "PF25047",
+        "pfam_name": "Beta-prop_TEP1_2nd",
+        "region": "295-387",
+        "evalue": 5.6e-18,
+        "description": "TEP-1 second beta-propeller"
+      },
+      {
+        "pfam_acc": "PF25047",
+        "pfam_name": "Beta-prop_TEP1_2nd",
+        "region": "398-543",
+        "evalue": 5.6e-18,
+        "description": "TEP-1 second beta-propeller"
+      },
+      {
+        "pfam_acc": "PF25047",
+        "pfam_name": "Beta-prop_TEP1_2nd",
+        "region": "529-571",
+        "evalue": 5.6e-18,
+        "description": "TEP-1 second beta-propeller"
+      },
+      {
+        "pfam_acc": "PF25172",
+        "pfam_name": "Beta-prop_WDR3_2nd",
+        "region": "295-373",
+        "evalue": 3.2e-17,
+        "description": "WDR3 second beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF25172",
+        "pfam_name": "Beta-prop_WDR3_2nd",
+        "region": "380-442",
+        "evalue": 3.2e-17,
+        "description": "WDR3 second beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF25172",
+        "pfam_name": "Beta-prop_WDR3_2nd",
+        "region": "473-566",
+        "evalue": 3.2e-17,
+        "description": "WDR3 second beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF24796",
+        "pfam_name": "WDR55",
+        "region": "299-376",
+        "evalue": 2.2e-14,
+        "description": "WDR55"
+      },
+      {
+        "pfam_acc": "PF24796",
+        "pfam_name": "WDR55",
+        "region": "375-520",
+        "evalue": 2.2e-14,
+        "description": "WDR55"
+      },
+      {
+        "pfam_acc": "PF24796",
+        "pfam_name": "WDR55",
+        "region": "544-566",
+        "evalue": 2.2e-14,
+        "description": "WDR55"
+      },
+      {
+        "pfam_acc": "PF23389",
+        "pfam_name": "Beta-prop_WDR19_1st",
+        "region": "288-382",
+        "evalue": 6.8e-13,
+        "description": "WDR19 first beta-propeller"
+      },
+      {
+        "pfam_acc": "PF23389",
+        "pfam_name": "Beta-prop_WDR19_1st",
+        "region": "412-561",
+        "evalue": 6.8e-13,
+        "description": "WDR19 first beta-propeller"
+      },
+      {
+        "pfam_acc": "PF25391",
+        "pfam_name": "WD40_Gbeta",
+        "region": "326-375",
+        "evalue": 1.4e-12,
+        "description": "G protein beta WD-40 repeat protein"
+      },
+      {
+        "pfam_acc": "PF25391",
+        "pfam_name": "WD40_Gbeta",
+        "region": "391-469",
+        "evalue": 1.4e-12,
+        "description": "G protein beta WD-40 repeat protein"
+      },
+      {
+        "pfam_acc": "PF25391",
+        "pfam_name": "WD40_Gbeta",
+        "region": "506-569",
+        "evalue": 1.4e-12,
+        "description": "G protein beta WD-40 repeat protein"
+      },
+      {
+        "pfam_acc": "PF25171",
+        "pfam_name": "Beta-prop_WDR36-Utp21_1st",
+        "region": "303-468",
+        "evalue": 2.8e-12,
+        "description": "WDR36/Utp21 first beta-propeller"
+      },
+      {
+        "pfam_acc": "PF25171",
+        "pfam_name": "Beta-prop_WDR36-Utp21_1st",
+        "region": "450-523",
+        "evalue": 2.8e-12,
+        "description": "WDR36/Utp21 first beta-propeller"
+      },
+      {
+        "pfam_acc": "PF25171",
+        "pfam_name": "Beta-prop_WDR36-Utp21_1st",
+        "region": "534-564",
+        "evalue": 2.8e-12,
+        "description": "WDR36/Utp21 first beta-propeller"
+      },
+      {
+        "pfam_acc": "PF24805",
+        "pfam_name": "EIF3I",
+        "region": "322-374",
+        "evalue": 4.1e-12,
+        "description": "EIF3I"
+      },
+      {
+        "pfam_acc": "PF24805",
+        "pfam_name": "EIF3I",
+        "region": "448-509",
+        "evalue": 4.1e-12,
+        "description": "EIF3I"
+      },
+      {
+        "pfam_acc": "PF24805",
+        "pfam_name": "EIF3I",
+        "region": "534-566",
+        "evalue": 4.1e-12,
+        "description": "EIF3I"
+      },
+      {
+        "pfam_acc": "PF24105",
+        "pfam_name": "Beta-prop_CAF1B_HIR1",
+        "region": "327-362",
+        "evalue": 5.5e-12,
+        "description": "CAF1B/HIR1 beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF24105",
+        "pfam_name": "Beta-prop_CAF1B_HIR1",
+        "region": "327-373",
+        "evalue": 5.5e-12,
+        "description": "CAF1B/HIR1 beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF24105",
+        "pfam_name": "Beta-prop_CAF1B_HIR1",
+        "region": "402-486",
+        "evalue": 5.5e-12,
+        "description": "CAF1B/HIR1 beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF24105",
+        "pfam_name": "Beta-prop_CAF1B_HIR1",
+        "region": "495-570",
+        "evalue": 5.5e-12,
+        "description": "CAF1B/HIR1 beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF23409",
+        "pfam_name": "Beta-prop_EML",
+        "region": "320-429",
+        "evalue": 6.1e-12,
+        "description": "Echinoderm microtubule-associated protein first beta-propeller"
+      },
+      {
+        "pfam_acc": "PF23409",
+        "pfam_name": "Beta-prop_EML",
+        "region": "404-511",
+        "evalue": 6.1e-12,
+        "description": "Echinoderm microtubule-associated protein first beta-propeller"
+      },
+      {
+        "pfam_acc": "PF23409",
+        "pfam_name": "Beta-prop_EML",
+        "region": "446-587",
+        "evalue": 6.1e-12,
+        "description": "Echinoderm microtubule-associated protein first beta-propeller"
+      },
+      {
+        "pfam_acc": "PF29037",
+        "pfam_name": "DSE1_N",
+        "region": "286-338",
+        "evalue": 9e-12,
+        "description": "DSE1 N-terminal domain"
+      },
+      {
+        "pfam_acc": "PF29037",
+        "pfam_name": "DSE1_N",
+        "region": "328-392",
+        "evalue": 9e-12,
+        "description": "DSE1 N-terminal domain"
+      },
+      {
+        "pfam_acc": "PF29037",
+        "pfam_name": "DSE1_N",
+        "region": "391-437",
+        "evalue": 9e-12,
+        "description": "DSE1 N-terminal domain"
+      },
+      {
+        "pfam_acc": "PF29037",
+        "pfam_name": "DSE1_N",
+        "region": "429-511",
+        "evalue": 9e-12,
+        "description": "DSE1 N-terminal domain"
+      },
+      {
+        "pfam_acc": "PF29037",
+        "pfam_name": "DSE1_N",
+        "region": "548-574",
+        "evalue": 9e-12,
+        "description": "DSE1 N-terminal domain"
+      },
+      {
+        "pfam_acc": "PF25460",
+        "pfam_name": "Beta-prop_Aladin",
+        "region": "292-375",
+        "evalue": 5e-11,
+        "description": "Aladin seven-bladed propeller"
+      },
+      {
+        "pfam_acc": "PF25460",
+        "pfam_name": "Beta-prop_Aladin",
+        "region": "404-467",
+        "evalue": 5e-11,
+        "description": "Aladin seven-bladed propeller"
+      },
+      {
+        "pfam_acc": "PF25460",
+        "pfam_name": "Beta-prop_Aladin",
+        "region": "409-570",
+        "evalue": 5e-11,
+        "description": "Aladin seven-bladed propeller"
+      },
+      {
+        "pfam_acc": "PF25168",
+        "pfam_name": "Beta-prop_WDR36-Utp21_2nd",
+        "region": "299-375",
+        "evalue": 1.9e-10,
+        "description": "WDR36/Utp21 second beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF25168",
+        "pfam_name": "Beta-prop_WDR36-Utp21_2nd",
+        "region": "397-436",
+        "evalue": 1.9e-10,
+        "description": "WDR36/Utp21 second beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF25168",
+        "pfam_name": "Beta-prop_WDR36-Utp21_2nd",
+        "region": "445-566",
+        "evalue": 1.9e-10,
+        "description": "WDR36/Utp21 second beta-propeller domain"
+      },
+      {
+        "pfam_acc": "PF23098",
+        "pfam_name": "Beta-prop_NOL10_N",
+        "region": "320-374",
+        "evalue": 2.7e-10,
+        "description": "Nucleolar protein 10-like, N-terminal domain"
+      },
+      {
+        "pfam_acc": "PF23098",
+        "pfam_name": "Beta-prop_NOL10_N",
+        "region": "391-504",
+        "evalue": 2.7e-10,
+        "description": "Nucleolar protein 10-like, N-terminal domain"
+      },
+      {
+        "pfam_acc": "PF24782",
+        "pfam_name": "WD40_MABP1-WDR62_2nd",
+        "region": "326-372",
+        "evalue": 7.3e-10,
+        "description": "MABP1/WDR62 second WD40 domain"
+      },
+      {
+        "pfam_acc": "PF24782",
+        "pfam_name": "WD40_MABP1-WDR62_2nd",
+        "region": "377-482",
+        "evalue": 7.3e-10,
+        "description": "MABP1/WDR62 second WD40 domain"
+      },
+      {
+        "pfam_acc": "PF24782",
+        "pfam_name": "WD40_MABP1-WDR62_2nd",
+        "region": "489-566",
+        "evalue": 7.3e-10,
+        "description": "MABP1/WDR62 second WD40 domain"
+      },
+      {
+        "pfam_acc": "PF23383",
+        "pfam_name": "Beta-prop_IFT140_1st",
+        "region": "319-388",
+        "evalue": 1.7e-09,
+        "description": "IFT140 first beta-propeller"
+      },
+      {
+        "pfam_acc": "PF23383",
+        "pfam_name": "Beta-prop_IFT140_1st",
+        "region": "403-435",
+        "evalue": 1.7e-09,
+        "description": "IFT140 first beta-propeller"
+      },
+      {
+        "pfam_acc": "PF23383",
+        "pfam_name": "Beta-prop_IFT140_1st",
+        "region": "485-566",
+        "evalue": 1.7e-09,
+        "description": "IFT140 first beta-propeller"
+      },
+      {
+        "pfam_acc": "PF23775",
+        "pfam_name": "Beta-prop_RIG_2nd",
+        "region": "403-457",
+        "evalue": 1.1e-07,
+        "description": "RIG second beta-propeller"
+      },
+      {
+        "pfam_acc": "PF23775",
+        "pfam_name": "Beta-prop_RIG_2nd",
+        "region": "529-569",
+        "evalue": 1.1e-07,
+        "description": "RIG second beta-propeller"
+      },
+      {
+        "pfam_acc": "PF24780",
+        "pfam_name": "WD40_MABP1-WDR62_1st",
+        "region": "317-428",
+        "evalue": 2e-07,
+        "description": "MABP1/WDR62 first WD40 domain"
+      },
+      {
+        "pfam_acc": "PF24780",
+        "pfam_name": "WD40_MABP1-WDR62_1st",
+        "region": "408-503",
+        "evalue": 2e-07,
+        "description": "MABP1/WDR62 first WD40 domain"
+      },
+      {
+        "pfam_acc": "PF24780",
+        "pfam_name": "WD40_MABP1-WDR62_1st",
+        "region": "447-565",
+        "evalue": 2e-07,
+        "description": "MABP1/WDR62 first WD40 domain"
+      },
+      {
+        "pfam_acc": "PF23410",
+        "pfam_name": "Beta-prop_VPS8",
+        "region": "292-371",
+        "evalue": 1.3e-05,
+        "description": "Vps8 beta-propeller"
+      },
+      {
+        "pfam_acc": "PF23410",
+        "pfam_name": "Beta-prop_VPS8",
+        "region": "402-456",
+        "evalue": 1.3e-05,
+        "description": "Vps8 beta-propeller"
+      },
+      {
+        "pfam_acc": "PF08662",
+        "pfam_name": "eIF2A",
+        "region": "326-366",
+        "evalue": 1.7e-05,
+        "description": "Eukaryotic translation initiation factor eIF2A"
+      },
+      {
+        "pfam_acc": "PF08662",
+        "pfam_name": "eIF2A",
+        "region": "404-524",
+        "evalue": 1.7e-05,
+        "description": "Eukaryotic translation initiation factor eIF2A"
+      },
+      {
+        "pfam_acc": "PF30552",
+        "pfam_name": "CFAP251_N",
+        "region": "299-354",
+        "evalue": 1.9e-05,
+        "description": "CFAP251 N-terminal domain"
+      },
+      {
+        "pfam_acc": "PF30552",
+        "pfam_name": "CFAP251_N",
+        "region": "378-485",
+        "evalue": 1.9e-05,
+        "description": "CFAP251 N-terminal domain"
+      },
+      {
+        "pfam_acc": "PF30552",
+        "pfam_name": "CFAP251_N",
+        "region": "497-560",
+        "evalue": 1.9e-05,
+        "description": "CFAP251 N-terminal domain"
+      },
+      {
+        "pfam_acc": "PF23342",
+        "pfam_name": "WDR90_beta-prop_4th",
+        "region": "332-566",
+        "evalue": 2.5e-05,
+        "description": "WDR90, 4th beta-propeller"
+      },
+      {
+        "pfam_acc": "PF23393",
+        "pfam_name": "Beta-prop_WDR90_POC16_2nd",
+        "region": "308-367",
+        "evalue": 2.6e-05,
+        "description": "WDR90/POC16, second beta-propeller"
+      },
+      {
+        "pfam_acc": "PF23393",
+        "pfam_name": "Beta-prop_WDR90_POC16_2nd",
+        "region": "404-469",
+        "evalue": 2.6e-05,
+        "description": "WDR90/POC16, second beta-propeller"
+      },
+      {
+        "pfam_acc": "PF23393",
+        "pfam_name": "Beta-prop_WDR90_POC16_2nd",
+        "region": "471-569",
+        "evalue": 2.6e-05,
+        "description": "WDR90/POC16, second beta-propeller"
+      },
+      {
+        "pfam_acc": "PF24797",
+        "pfam_name": "Beta-prop_WDR35_TULP_N",
+        "region": "323-360",
+        "evalue": 9.9e-05,
+        "description": "WDR35/TULP4 N-terminal"
+      },
+      {
+        "pfam_acc": "PF24797",
+        "pfam_name": "Beta-prop_WDR35_TULP_N",
+        "region": "359-503",
+        "evalue": 9.9e-05,
+        "description": "WDR35/TULP4 N-terminal"
+      },
+      {
+        "pfam_acc": "PF20426",
+        "pfam_name": "NBCH_WD40",
+        "region": "301-357",
+        "evalue": 0.00016,
+        "description": "Neurobeachin beta propeller domain"
+      },
+      {
+        "pfam_acc": "PF20426",
+        "pfam_name": "NBCH_WD40",
+        "region": "401-440",
+        "evalue": 0.00016,
+        "description": "Neurobeachin beta propeller domain"
+      },
+      {
+        "pfam_acc": "PF20426",
+        "pfam_name": "NBCH_WD40",
+        "region": "488-570",
+        "evalue": 0.00016,
+        "description": "Neurobeachin beta propeller domain"
+      },
+      {
+        "pfam_acc": "PF23756",
+        "pfam_name": "Beta-prop_HPS5",
+        "region": "303-399",
+        "evalue": 0.00035,
+        "description": "HPS5 beta-propeller"
+      },
+      {
+        "pfam_acc": "PF23756",
+        "pfam_name": "Beta-prop_HPS5",
+        "region": "443-509",
+        "evalue": 0.00035,
+        "description": "HPS5 beta-propeller"
+      },
+      {
+        "pfam_acc": "PF23756",
+        "pfam_name": "Beta-prop_HPS5",
+        "region": "496-567",
+        "evalue": 0.00035,
+        "description": "HPS5 beta-propeller"
+      },
+      {
+        "pfam_acc": "PF25178",
+        "pfam_name": "Beta-prop_WDR41",
+        "region": "295-434",
+        "evalue": 0.00039,
+        "description": "WDR41"
+      },
+      {
+        "pfam_acc": "PF25178",
+        "pfam_name": "Beta-prop_WDR41",
+        "region": "415-499",
+        "evalue": 0.00039,
+        "description": "WDR41"
+      },
+      {
+        "pfam_acc": "PF25178",
+        "pfam_name": "Beta-prop_WDR41",
+        "region": "534-578",
+        "evalue": 0.00039,
+        "description": "WDR41"
+      }
+    ],
+    "evidence_go_terms": [
+      {
+        "go_id": "GO:0000776",
+        "name": "kinetochore",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0003743",
+        "name": "translation initiation factor activity",
+        "aspect": "molecular_function",
+        "score": 1.0,
+        "source": "Pfam2GO"
+      },
+      {
+        "go_id": "GO:0005515",
+        "name": "protein binding",
+        "aspect": "molecular_function",
+        "score": 1.0,
+        "source": "Pfam2GO"
+      },
+      {
+        "go_id": "GO:0005634",
+        "name": "nucleus",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0005680",
+        "name": "anaphase-promoting complex",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0005737",
+        "name": "cytoplasm",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "Pfam2GO"
+      },
+      {
+        "go_id": "GO:0005852",
+        "name": "eukaryotic translation initiation factor 3 complex",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "Pfam2GO"
+      },
+      {
+        "go_id": "GO:0007094",
+        "name": "mitotic spindle assembly checkpoint signaling",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0007165",
+        "name": "signal transduction",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "Pfam2GO"
+      },
+      {
+        "go_id": "GO:0010506",
+        "name": "regulation of autophagy",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "Pfam2GO"
+      },
+      {
+        "go_id": "GO:0010997",
+        "name": "anaphase-promoting complex binding",
+        "aspect": "molecular_function",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0031145",
+        "name": "anaphase-promoting complex-dependent catabolic process",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0032153",
+        "name": "cell division site",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0033597",
+        "name": "mitotic checkpoint complex",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0044732",
+        "name": "mitotic spindle pole body",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0072686",
+        "name": "mitotic spindle",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:1905786",
+        "name": "positive regulation of anaphase-promoting complex-dependent catabolic process",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:1990757",
+        "name": "ubiquitin ligase activator activity",
+        "aspect": "molecular_function",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:1990949",
+        "name": "metaphase/anaphase transition of meiosis I",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:1990950",
+        "name": "metaphase/anaphase transition of meiosis II",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "BLASTp"
+      }
+    ],
+    "ml_go_terms": [
+      {
+        "go_id": "GO:0005634",
+        "name": "nucleus",
+        "aspect": "cellular_component",
+        "score": 0.8097,
+        "source": "Ensemble (XGBoost/LR + PyTorch MLP)"
+      },
+      {
+        "go_id": "GO:0005730",
+        "name": "nucleolus",
+        "aspect": "cellular_component",
+        "score": 0.5562,
+        "source": "Ensemble (XGBoost/LR + PyTorch MLP)"
+      }
+    ]
+  },
+  {
+    "protein_id": "A0A151V4P2_Novel_Unchar",
+    "length": 131,
+    "cys_percent": 4.58,
+    "predicted_localization": "Mitochondrion",
+    "localization_confidence": 0.3795,
+    "localization_probabilities": {
+      "Cytoplasm": 0.096,
+      "ER_Golgi": 0.0011,
+      "Membrane": 0.368,
+      "Mitochondrion": 0.3795,
+      "Nucleus": 0.0937,
+      "Secreted": 0.0617
+    },
+    "effector_probability": 0.0531,
+    "effector_classification": "Low / Non-Effector",
+    "top_blast_hit": null,
+    "pfam_domains": [],
+    "evidence_go_terms": [],
+    "ml_go_terms": []
+  },
+  {
+    "protein_id": "G4MPS4_Mitochondrion",
+    "length": 536,
+    "cys_percent": 0.37,
+    "predicted_localization": "Mitochondrion",
+    "localization_confidence": 0.995,
+    "localization_probabilities": {
+      "Cytoplasm": 0.0008,
+      "ER_Golgi": 0.0,
+      "Membrane": 0.0034,
+      "Mitochondrion": 0.995,
+      "Nucleus": 0.0007,
+      "Secreted": 0.0
+    },
+    "effector_probability": 0.0759,
+    "effector_classification": "Low / Non-Effector",
+    "top_blast_hit": {
+      "protein_id": "G4MPS4_Mitochondrion",
+      "sseqid": "sp|C4QX80|PSD1_KOMPG",
+      "pident": 45.898,
+      "length": 451,
+      "mismatch": 192,
+      "gapopen": 11,
+      "qstart": 105,
+      "qend": 532,
+      "sstart": 125,
+      "send": 546,
+      "evalue": 2.09e-126,
+      "bitscore": 380,
+      "stitle": "sp|C4QX80|PSD1_KOMPG Phosphatidylserine decarboxylase proenzyme 1, mitochondrial OS=Komagataella phaffii (strain GS115 / ATCC 20864) OX=644223 GN=PSD1 PE=3 SV=1",
+      "hit_accession": "C4QX80"
+    },
+    "pfam_domains": [
+      {
+        "pfam_acc": "PF02666",
+        "pfam_name": "PS_Dcarbxylase",
+        "region": "192-252",
+        "evalue": 4.4e-56,
+        "description": "Phosphatidylserine decarboxylase"
+      },
+      {
+        "pfam_acc": "PF02666",
+        "pfam_name": "PS_Dcarbxylase",
+        "region": "312-530",
+        "evalue": 4.4e-56,
+        "description": "Phosphatidylserine decarboxylase"
+      }
+    ],
+    "evidence_go_terms": [
+      {
+        "go_id": "GO:0004609",
+        "name": "phosphatidylserine decarboxylase activity",
+        "aspect": "molecular_function",
+        "score": 1.0,
+        "source": "Pfam2GO"
+      },
+      {
+        "go_id": "GO:0005743",
+        "name": "mitochondrial inner membrane",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0005789",
+        "name": "endoplasmic reticulum membrane",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0005811",
+        "name": "lipid droplet",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0006122",
+        "name": "mitochondrial electron transport, ubiquinol to cytochrome c",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0006646",
+        "name": "phosphatidylethanolamine biosynthetic process",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0006656",
+        "name": "phosphatidylcholine biosynthetic process",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0008654",
+        "name": "phospholipid biosynthetic process",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "Pfam2GO"
+      },
+      {
+        "go_id": "GO:0010636",
+        "name": "positive regulation of mitochondrial fusion",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0010954",
+        "name": "positive regulation of protein processing",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0016540",
+        "name": "protein autoprocessing",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0140042",
+        "name": "lipid droplet formation",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "BLASTp"
+      }
+    ],
+    "ml_go_terms": [
+      {
+        "go_id": "GO:0005743",
+        "name": "mitochondrial inner membrane",
+        "aspect": "cellular_component",
+        "score": 0.8058,
+        "source": "Ensemble (XGBoost/LR + PyTorch MLP)"
+      },
+      {
+        "go_id": "GO:0005739",
+        "name": "mitochondrion",
+        "aspect": "cellular_component",
+        "score": 0.5723,
+        "source": "Ensemble (XGBoost/LR + PyTorch MLP)"
+      }
+    ]
+  },
+  {
+    "protein_id": "G4N2J8_Membrane",
+    "length": 408,
+    "cys_percent": 0.74,
+    "predicted_localization": "Membrane",
+    "localization_confidence": 0.9931,
+    "localization_probabilities": {
+      "Cytoplasm": 0.0039,
+      "ER_Golgi": 0.0,
+      "Membrane": 0.9931,
+      "Mitochondrion": 0.001,
+      "Nucleus": 0.0016,
+      "Secreted": 0.0003
+    },
+    "effector_probability": 0.0751,
+    "effector_classification": "Low / Non-Effector",
+    "top_blast_hit": null,
+    "pfam_domains": [
+      {
+        "pfam_acc": "PF07690",
+        "pfam_name": "MFS_1",
+        "region": "57-377",
+        "evalue": 2.1e-19,
+        "description": "Major Facilitator Superfamily"
+      }
+    ],
+    "evidence_go_terms": [
+      {
+        "go_id": "GO:0022857",
+        "name": "transmembrane transporter activity",
+        "aspect": "molecular_function",
+        "score": 1.0,
+        "source": "Pfam2GO"
+      },
+      {
+        "go_id": "GO:0055085",
+        "name": "transmembrane transport",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "Pfam2GO"
+      }
+    ],
+    "ml_go_terms": [
+      {
+        "go_id": "GO:0016020",
+        "name": "membrane",
+        "aspect": "cellular_component",
+        "score": 0.9955,
+        "source": "Ensemble (XGBoost/LR + PyTorch MLP)"
+      },
+      {
+        "go_id": "GO:0005886",
+        "name": "plasma membrane",
+        "aspect": "cellular_component",
+        "score": 0.649,
+        "source": "Ensemble (XGBoost/LR + PyTorch MLP)"
+      },
+      {
+        "go_id": "GO:0000324",
+        "name": "fungal-type vacuole",
+        "aspect": "cellular_component",
+        "score": 0.5828,
+        "source": "Ensemble (XGBoost/LR + PyTorch MLP)"
+      }
+    ]
+  },
+  {
+    "protein_id": "A4RM80_Cytoplasm",
+    "length": 231,
+    "cys_percent": 0.43,
+    "predicted_localization": "Nucleus",
+    "localization_confidence": 0.9723,
+    "localization_probabilities": {
+      "Cytoplasm": 0.0253,
+      "ER_Golgi": 0.0001,
+      "Membrane": 0.0008,
+      "Mitochondrion": 0.0007,
+      "Nucleus": 0.9723,
+      "Secreted": 0.0008
+    },
+    "effector_probability": 0.0619,
+    "effector_classification": "Low / Non-Effector",
+    "top_blast_hit": {
+      "protein_id": "A4RM80_Cytoplasm",
+      "sseqid": "sp|A4RM80|ENOPH_PYRO7",
+      "pident": 100.0,
+      "length": 231,
+      "mismatch": 0,
+      "gapopen": 0,
+      "qstart": 1,
+      "qend": 231,
+      "sstart": 1,
+      "send": 231,
+      "evalue": 4.21e-172,
+      "bitscore": 473,
+      "stitle": "sp|A4RM80|ENOPH_PYRO7 Enolase-phosphatase E1 OS=Pyricularia oryzae (strain 70-15 / ATCC MYA-4617 / FGSC 8958) OX=242507 GN=UTR4 PE=3 SV=3",
+      "hit_accession": "A4RM80"
+    },
+    "pfam_domains": [
+      {
+        "pfam_acc": "PF00702",
+        "pfam_name": "Hydrolase",
+        "region": "5-200",
+        "evalue": 0.00014,
+        "description": "haloacid dehalogenase-like hydrolase"
+      }
+    ],
+    "evidence_go_terms": [
+      {
+        "go_id": "GO:0000287",
+        "name": "magnesium ion binding",
+        "aspect": "molecular_function",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0005634",
+        "name": "nucleus",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0005737",
+        "name": "cytoplasm",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0033353",
+        "name": "L-methionine cycle",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0043874",
+        "name": "acireductone synthase activity",
+        "aspect": "molecular_function",
+        "score": 1.0,
+        "source": "BLASTp"
+      }
+    ],
+    "ml_go_terms": [
+      {
+        "go_id": "GO:0000287",
+        "name": "magnesium ion binding",
+        "aspect": "molecular_function",
+        "score": 1.0,
+        "source": "Ensemble (XGBoost/LR + PyTorch MLP)"
+      },
+      {
+        "go_id": "GO:0005737",
+        "name": "cytoplasm",
+        "aspect": "cellular_component",
+        "score": 0.9802,
+        "source": "Ensemble (XGBoost/LR + PyTorch MLP)"
+      },
+      {
+        "go_id": "GO:0005634",
+        "name": "nucleus",
+        "aspect": "cellular_component",
+        "score": 0.9786,
+        "source": "Ensemble (XGBoost/LR + PyTorch MLP)"
+      }
+    ]
+  },
+  {
+    "protein_id": "A4R2N5_ER_Golgi",
+    "length": 149,
+    "cys_percent": 2.68,
+    "predicted_localization": "Membrane",
+    "localization_confidence": 0.991,
+    "localization_probabilities": {
+      "Cytoplasm": 0.0072,
+      "ER_Golgi": 0.0,
+      "Membrane": 0.991,
+      "Mitochondrion": 0.0007,
+      "Nucleus": 0.0009,
+      "Secreted": 0.0003
+    },
+    "effector_probability": 0.0761,
+    "effector_classification": "Low / Non-Effector",
+    "top_blast_hit": {
+      "protein_id": "A4R2N5_ER_Golgi",
+      "sseqid": "sp|A4R2N5|TVP18_PYRO7",
+      "pident": 100.0,
+      "length": 149,
+      "mismatch": 0,
+      "gapopen": 0,
+      "qstart": 1,
+      "qend": 149,
+      "sstart": 1,
+      "send": 149,
+      "evalue": 8.34e-104,
+      "bitscore": 293,
+      "stitle": "sp|A4R2N5|TVP18_PYRO7 Golgi apparatus membrane protein TVP18 OS=Pyricularia oryzae (strain 70-15 / ATCC MYA-4617 / FGSC 8958) OX=242507 GN=TVP18 PE=3 SV=1",
+      "hit_accession": "A4R2N5"
+    },
+    "pfam_domains": [
+      {
+        "pfam_acc": "PF10233",
+        "pfam_name": "Cg6151-P",
+        "region": "19-131",
+        "evalue": 9.7e-45,
+        "description": "Uncharacterized conserved protein CG6151-P"
+      }
+    ],
+    "evidence_go_terms": [
+      {
+        "go_id": "GO:0000139",
+        "name": "Golgi membrane",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0005794",
+        "name": "Golgi apparatus",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "BLASTp"
+      },
+      {
+        "go_id": "GO:0016020",
+        "name": "membrane",
+        "aspect": "cellular_component",
+        "score": 1.0,
+        "source": "Pfam2GO"
+      },
+      {
+        "go_id": "GO:0016192",
+        "name": "vesicle-mediated transport",
+        "aspect": "biological_process",
+        "score": 1.0,
+        "source": "BLASTp"
+      }
+    ],
+    "ml_go_terms": [
+      {
+        "go_id": "GO:0000139",
+        "name": "Golgi membrane",
+        "aspect": "cellular_component",
+        "score": 0.9997,
+        "source": "Ensemble (XGBoost/LR + PyTorch MLP)"
+      },
+      {
+        "go_id": "GO:0005794",
+        "name": "Golgi apparatus",
+        "aspect": "cellular_component",
+        "score": 0.901,
+        "source": "Ensemble (XGBoost/LR + PyTorch MLP)"
+      },
+      {
+        "go_id": "GO:0016020",
+        "name": "membrane",
+        "aspect": "cellular_component",
+        "score": 0.8063,
+        "source": "Ensemble (XGBoost/LR + PyTorch MLP)"
+      }
+    ]
+  }
+]
