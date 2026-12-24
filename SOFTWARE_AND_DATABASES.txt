@@ -1,0 +1,37 @@
+FungiProt-AI — Software, Libraries, Models & Reference Databases
+================================================================
+
+1. Environment & Package Management
+- Python 3.11 (micromamba / conda-forge)
+- Install source: https://mamba.readthedocs.io/
+
+2. Deep Learning & Protein Language Model
+- PyTorch 2.11.0+cu128          | Source: https://pytorch.org/ (pip / CUDA 12.8 wheels)
+- fair-esm 2.0.0                | Source: https://github.com/facebookresearch/esm (pip install fair-esm)
+- Meta ESM-2 (esm2_t33_650M_UR50D) | Auto-downloaded via esm.pretrained / TORCH_HOME
+
+3. Classical Machine Learning & Calibration
+- XGBoost 3.2.0                 | Source: https://pypi.org/project/xgboost/ (pip)
+- scikit-learn 1.9.1            | Source: https://pypi.org/project/scikit-learn/ (pip)
+- joblib 1.6.0                  | Source: https://pypi.org/project/joblib/ (pip)
+
+4. Bioinformatics & Sequence Analysis Tools
+- Biopython 1.88                | Source: https://pypi.org/project/biopython/ (pip)
+- NCBI BLAST+ 2.16.0+ (blastp)  | Source: Bioconda (`micromamba install -c bioconda blast`)
+- HMMER 3.4 (hmmscan)           | Source: Bioconda (`micromamba install -c bioconda hmmer`)
+- MMseqs2 20.ae60e              | Source: Bioconda (`micromamba install -c bioconda mmseqs2`)
+
+5. Data Handling & Web Interface
+- numpy & pandas                | Source: PyPI (pip)
+- pyarrow (parquet I/O)         | Source: PyPI (pip)
+- Streamlit & Plotly            | Source: PyPI (pip)
+
+6. Reference Databases (Not Committed to GitHub — Place Under databases/)
+- UniProtKB/Swiss-Prot Fungi (38,561 reviewed sequences)
+  Source: https://www.uniprot.org/ (formatted with `makeblastdb -dbtype prot`)
+- Pfam-A HMM Library (53,275 profiles)
+  Source: https://www.ebi.ac.uk/interpro/download/pfam/ (indexed with `hmmpress Pfam-A.hmm`)
+- Gene Ontology (go-basic.obo) & pfam2go mapping
+  Source: http://geneontology.org/docs/download-ontology/
+- PHI-base v5.0 (Pathogen-Host Interactions virulence/effector labels)
+  Source: http://www.phi-base.org/
