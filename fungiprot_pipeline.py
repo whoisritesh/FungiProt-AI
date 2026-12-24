@@ -15,7 +15,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-os.environ.setdefault("TORCH_HOME", str(Path.home() / ".cache/torch"))
+os.environ.setdefault("TORCH_HOME", "/data/kanaka/ritesh/.cache/torch")
 
 import esm
 import joblib
