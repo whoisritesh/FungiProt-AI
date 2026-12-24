@@ -29,6 +29,13 @@ from Bio.SeqRecord import SeqRecord
 from Bio.SeqUtils.ProtParam import ProteinAnalysis
 from sklearn.base import BaseEstimator, ClassifierMixin
 
+import importlib.util
+stage1 = None
+if Path("scripts/01_validate_and_features.py").exists():
+    _s1_spec = importlib.util.spec_from_file_location("stage1", "scripts/01_validate_and_features.py")
+    stage1 = importlib.util.module_from_spec(_s1_spec)
+    _s1_spec.loader.exec_module(stage1)
+
 VALID_AA = set("ACDEFGHIKLMNPQRSTVWY")
 AA_LIST = sorted(VALID_AA)
 DIPEPTIDES = [a + b for a in AA_LIST for b in AA_LIST]
@@ -276,7 +283,7 @@ def main():
         if seq is None:
             continue
         clean_records.append(SeqRecord(Seq(seq), id=pid, description=rec.description))
-        phys_rows.append(extract_features(pid, seq))
+        phys_rows.append(stage1.extract_features(pid, seq) if stage1 is not None else extract_features(pid, seq))
 
     if not clean_records:
         raise ValueError(f"No valid protein sequences (>=30 aa) found in {args.input}")
