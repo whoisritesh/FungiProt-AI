@@ -22,3 +22,4 @@ results/**/Top_Candidates_Report.html
 results/**/query_*.tsv
 results/**/query_*.domtblout
 results/**/query_*.fasta
+.ipynb_checkpoints/
