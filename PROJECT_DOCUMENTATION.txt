@@ -1,0 +1,226 @@
+================================================================================
+FungiProt-AI — Complete Project Documentation & Step-by-Step Technical Guide
+Author: Ritesh Kumar Padhan (whoisritesh)
+Institution: National Institute of Technology (NIT) Rourkela
+Repository: https://github.com/whoisritesh/FungiProt-AI
+================================================================================
+
+1. WHAT IS THIS PROJECT?
+--------------------------------------------------------------------------------
+FungiProt-AI is an end-to-end hybrid deep learning and multi-evidence
+bioinformatics pipeline designed for fungal protein functional annotation.
+Given raw fungal protein sequences (FASTA), it simultaneously predicts:
+  (a) Subcellular Localization (6 classes: Secreted, Nucleus, Membrane,
+      Cytoplasm, Mitochondrion, ER_Golgi)
+  (b) Fungal Effector / Virulence Potential (probability score 0.0 - 1.0 + tier)
+  (c) Gene Ontology (GO) Annotations (Top 50 terms + homology/domain GO transfer)
+  (d) Conserved Pfam-A Domains (HMMER) & Top Homologs (UniProtKB/Swiss-Prot)
+
+It ships with:
+  - A standalone single-file CLI runner (`fungiprot_pipeline.py`)
+  - A modular training/evaluation suite (`scripts/01` through `06`)
+  - An interactive Streamlit web dashboard (`app/streamlit_app.py`)
+  - A full-proteome benchmark screen of Magnaporthe oryzae 70-15 (4,068
+    uncharacterized proteins)
+  - A 10-sample diverse benchmark (`examples/ten_sample_benchmark/`)
+
+
+2. PROBLEM STATEMENT & WHAT WE ARE SOLVING
+--------------------------------------------------------------------------------
+In plant-pathogenic fungi such as Magnaporthe oryzae (rice blast fungus), a
+large fraction of the proteome consists of "Uncharacterized proteins" with no
+known function. Traditional sequence-alignment tools (BLASTp, HMMER) fail when
+fungal effectors evolve rapidly and share low (<25-30%) sequence identity with
+known proteins.
+
+In our M. oryzae 70-15 uncharacterized screen:
+  - 3,815 out of 4,068 proteins (93.8%) had NO significant Swiss-Prot hit.
+
+FungiProt-AI solves this bottleneck by fusing:
+  1. Evolutionarily rich 1,280-D embeddings from Meta's ESM-2 (650M) protein
+     language model (captures 3D structural fold context without alignment).
+  2. 437 handcrafted biophysical/physicochemical descriptors (captures length,
+     cysteine richness, pI, GRAVY, and N-terminal signal proxies).
+  3. Dual orthogonal ML/DL model families blended via out-of-fold validation
+     (XGBoost/OvR LR + PyTorch GPU MLP) to prevent single-model bias.
+  4. Biological consistency guardrails (localization-aware GO filtering to block
+     contradictory nuclear terms on secreted proteins, plus Cys-rich secretome
+     flagging for non-canonical apoplastic effectors).
+  5. Homology-aware validation (40%-identity MMseqs2 GroupKFold) to avoid data
+     leakage from paralogs in train/test splits.
+
+
+3. SOFTWARE, TOOLS, MODELS & DATABASES USED
+--------------------------------------------------------------------------------
+Environment & Hardware:
+  - OS: Linux HPC (icarr770, unprivileged/rootless user space)
+  - Environment Manager: micromamba (Python 3.11 virtual environment: .venv)
+  - GPU: NVIDIA CUDA (bfloat16 inference for ESM-2 650M & PyTorch MLP training)
+
+Core Python Libraries (`requirements.txt`):
+  - torch 2.11.0+cu128     : GPU deep learning & ESM-2 inference
+  - fair-esm 2.0.0         : Meta ESM-2 (esm2_t33_650M_UR50D) pretrained model
+  - xgboost 3.2.0          : Calibrated gradient-boosted trees (Model 1)
+  - scikit-learn 1.9.1     : OvR Logistic Regression, GroupKFold, calibration
+  - joblib 1.6.0           : Model & scaler serialization
+  - biopython 1.88         : FASTA parsing & ProteinAnalysis biophysics
+  - numpy, pandas, pyarrow : Matrix operations & parquet/CSV I/O
+  - streamlit, plotly      : Interactive web application & charts
+
+Bioinformatics CLI Tools (installed via Bioconda):
+  - NCBI BLAST+ 2.16.0+ (blastp) : Swiss-Prot Fungi homology search (E < 1e-5)
+  - HMMER 3.4 (hmmscan)          : Pfam-A domain detection (E < 1e-3)
+  - MMseqs2 20.ae60e             : 40%-identity sequence clustering for GroupKFold
+
+Reference Databases (stored locally in databases/, excluded from GitHub):
+  - UniProtKB/Swiss-Prot Fungi   : 38,561 reviewed fungal proteins (38,404 valid)
+  - Pfam-A HMM Library           : 53,275 profile HMMs (pressed with hmmpress)
+  - Gene Ontology (go-basic.obo) : GO term names & namespaces
+  - pfam2go                      : Pfam accession -> GO ID mapping
+  - PHI-base v5.0                : Curated fungal effector/virulence labels
+
+
+4. STEP-BY-STEP WORKFLOW (START TO FINISH) WITH COMMANDS & ACTUAL OUTPUTS
+--------------------------------------------------------------------------------
+
+STEP 1: Sequence Validation & Physicochemical Feature Extraction
+Script: scripts/01_validate_and_features.py
+What it does:
+  - Cleans whitespace/stop codons (`*`), removes non-standard amino acids,
+    and rejects fragments shorter than 30 aa.
+  - Computes 437 numerical descriptors per protein: length, molecular weight,
+    isoelectric point (pI), GRAVY hydrophobicity, aromaticity, instability
+    index, secondary structure fractions (sec_helix, sec_turn, sec_sheet),
+    charge at pH 7.0 & 5.5, 20 amino-acid percentages (AAC_*), 400 dipeptide
+    frequencies (DPC_*), N-terminal 25-aa signal proxies (nterm25_*), cys_count,
+    and is_small_cys_rich.
+Why:
+  - ML models require fixed-length numerical vectors. Fungal effectors often
+    have distinctive physical traits (short length, high cysteine density for
+    disulfide bridges, hydrophobic N-terminal signal peptides).
+
+STEP 2: Deep Protein Language Model Embeddings (ESM-2 650M)
+Script: scripts/03_extract_esm2_embeddings.py
+What it does:
+  - Uses Meta ESM-2 (esm2_t33_650M_UR50D) on GPU in bfloat16 precision to extract
+    a 1,280-D vector per protein.
+  - Proteins >1,022 aa are handled via sliding windows (stride=512) and averaged.
+  - Uses fixed TORCH_HOME=/data/kanaka/ritesh/.cache/torch to reuse cached weights.
+Why:
+  - Concatenating 1,280 ESM-2 features + 437 biophysical features = 1,717 total
+    features, capturing structural folds even when sequence identity is <25%.
+
+STEP 3: Homology-Aware Clustering (MMseqs2 + 5-Fold GroupKFold)
+Job: jobs/run_mmseqs_cluster.sh
+What it does:
+  - Clusters all 38,404 valid Swiss-Prot fungal proteins at 40% identity
+    (--min-seq-id 0.40 -c 0.80) into 16,540 distinct clusters.
+  - Keeps every cluster strictly inside either train or validation during 5-fold
+    GroupKFold CV.
+Why:
+  - Eliminates homology leakage so reported metrics reflect true generalization
+    to unseen protein families.
+
+STEP 4: Dual Orthogonal Model Training & Out-of-Fold Ensembling
+Scripts:
+  - scripts/04_train_models.py        -> Model 1 (models/)
+  - scripts/04b_train_model2_mlp.py   -> Model 2 (model2/)
+  - scripts/04c_build_ensemble.py     -> Combined Ensemble (ensemble_model/)
+
+Model Architectures:
+  - Model 1: Isotonic-calibrated XGBClassifier (Effector & Localization) +
+             OneVsRestClassifier(LogisticRegression) (Top 50 GO terms).
+  - Model 2: PyTorch GPU MLP (1717 -> 512 -> 128, BatchNorm1d, GELU, Dropout,
+             AdamW, CosineAnnealingLR).
+  - Ensemble: Out-of-fold weighted probability blend stored in
+             ensemble_model/ensemble_config.joblib.
+
+Actual 5-Fold 40%-ID GroupKFold Benchmark Output:
+  Task                 | Model 1 (XGB/LR) | Model 2 (MLP) | Ensemble | Weights
+  ---------------------+------------------+---------------+----------+----------------------
+  Effector / Virulence | AUROC 0.9622     | AUROC 0.8619  | 0.9604   | 0.93 XGB + 0.07 MLP
+                       | AUPRC 0.3668     | AUPRC 0.3197  | 0.3716   |
+  Localization (6-cls) | Macro-F1 0.7094  | Macro-F1 0.7741| 0.7796  | 0.54 XGB + 0.46 MLP
+  GO Multi-Label (50)  | Micro-F1 0.5458  | Micro-F1 0.6082| 0.6161  | 0.32 LR  + 0.69 MLP
+
+STEP 5: Unified Single-File Pipeline & Biological Guardrails
+Scripts: fungiprot_pipeline.py (standalone) / scripts/05_predict_protein.py
+Command:
+  export TORCH_HOME=/data/kanaka/ritesh/.cache/torch
+  python fungiprot_pipeline.py -i input.fasta -o results/my_run -t 16
+What it does:
+  - Runs FASTA QC -> BLASTp -> HMMER hmmscan -> ESM-2 650M -> Ensemble inference.
+  - Applies localization-aware GO filtering (suppresses nuclear/intracellular
+    GO terms such as GO:0005634, GO:0005730, GO:0000981 when Secreted >= 90%).
+  - Flags short (<=250 aa), Secreted (>=90%), Cys-rich (>=5% Cys) proteins as
+    "Putative Cys-Rich Secreted Candidate".
+  - Generates: FungiProt_Report.html, FungiProt_Report.md,
+    predictions_summary.csv, and predictions_detailed.json.
+
+Actual Output on Quick Test (`test_cys_effector`, 76 aa, Cys 7.89%):
+  Done -> results/quick_check/FungiProt_Report.html
+  Localization: Secreted (99.60%) | Effector: 0.4673 (Putative Cys-Rich Secreted Candidate)
+
+STEP 6: Full-Proteome Uncharacterized Screen (Magnaporthe oryzae 70-15)
+Script: scripts/06_screen_uncharacterized_proteome.py
+Command:
+  nohup python -u scripts/06_screen_uncharacterized_proteome.py -t 32 \
+    > logs/06_uncharacterized_screen.log 2>&1 &
+
+Actual Output (`results/m_oryzae_uncharacterized_screen/screen_summary_stats.json`):
+  {
+    "total_uncharacterized_analyzed": 4068,
+    "novel_without_swissprot_hit": 3815,
+    "high_effector_candidates_ge_0_50": 140,
+    "putative_cys_rich_secreted_candidates": 37,
+    "localization_breakdown": {
+      "Nucleus": 1466,
+      "Membrane": 1059,
+      "Secreted": 627,
+      "Cytoplasm": 461,
+      "Mitochondrion": 451,
+      "ER_Golgi": 4
+    },
+    "effector_tier_breakdown": {
+      "Low / Non-Effector": 3728,
+      "Moderate / Secreted": 163,
+      "High Effector Candidate": 140,
+      "Putative Cys-Rich Secreted Candidate": 37
+    },
+    "elapsed_seconds": 4109.3
+  }
+
+Top Ranked Candidates (from top_effector_and_secretome_candidates.csv):
+  G4MMM5 |  72 aa | Cys 2.78% | Secreted 99.66% | Effector 0.9086 | Pfam: None
+  G4N1I1 | 168 aa | Cys 2.38% | Secreted 99.52% | Effector 0.8985 | Pfam: None
+  G4MXB6 |  67 aa | Cys 1.49% | Secreted 98.88% | Effector 0.8973 | Pfam: None
+  G5EH96 | 115 aa | Cys 3.48% | Secreted 99.47% | Effector 0.8959 | Pfam: None
+  G5EHG5 |  91 aa | Cys 7.69% | Secreted 97.70% | Effector 0.8871 | Pfam: None
+  G4N6S9 | 125 aa | Cys 4.80% | Secreted 99.72% | Effector 0.8541 | Pfam: MoCEP3
+
+STEP 7: 10-Sample Diverse Benchmark Verification
+Directory: examples/ten_sample_benchmark/
+Command:
+  python fungiprot_pipeline.py \
+    -i examples/ten_sample_benchmark/ten_diverse_samples.fasta \
+    -o examples/ten_sample_benchmark/results -t 16
+
+Actual Summary Output:
+  G4MMM5_NovelEffector    |  72 aa | 2.78% | Secreted (99.68%)      | 0.8415 | High Effector Candidate
+  G4N6S9_MoCEP3_Effector  | 125 aa | 4.80% | Secreted (99.74%)      | 0.7828 | High Effector Candidate (MoCEP3)
+  G4MM30_MAX_Effector     |  76 aa | 3.95% | Secreted (99.58%)      | 0.5039 | High Effector Candidate (MAX_effector)
+  A4QPR8_CysRich_Secreted | 156 aa | 7.69% | Secreted (99.62%)      | 0.1193 | Putative Cys-Rich Secreted Candidate
+  G4MXK2_Nucleus_Slp1Ctrl | 593 aa | 1.18% | Nucleus (97.10%)       | 0.0719 | Low / Non-Effector (WD40_CDC20-Fz)
+  A0A151V4P2_Novel_Unchar | 131 aa | 4.58% | Mitochondrion (37.95%) | 0.0531 | Low / Non-Effector
+  G4MPS4_Mitochondrion    | 536 aa | 0.37% | Mitochondrion (99.50%) | 0.0759 | Low / Non-Effector (PS_Dcarbxylase)
+  G4N2J8_Membrane         | 408 aa | 0.74% | Membrane (99.31%)      | 0.0751 | Low / Non-Effector (MFS_1)
+  A4RM80_Cytoplasm        | 231 aa | 0.43% | Nucleus (97.23%)       | 0.0619 | Low / Non-Effector (Hydrolase)
+  A4R2N5_ER_Golgi         | 149 aa | 2.68% | Membrane (99.10%)      | 0.0761 | Low / Non-Effector (Cg6151-P)
+
+STEP 8: Interactive Web Application (Streamlit)
+Command:
+  streamlit run app/streamlit_app.py --server.port 8501 \
+    --server.address 127.0.0.1 --server.headless true
+Forward via SSH: ssh -L 8501:127.0.0.1:8501 icar@<server-ip>
+Open: http://localhost:8501
+================================================================================
