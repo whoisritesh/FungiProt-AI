@@ -89,3 +89,81 @@ streamlit run app/streamlit_app.py --server.port 8501 --server.address 127.0.0.1
 
 ## Author
 Ritesh Kumar Padhan (`whoisritesh`) — Integrated MSc Life Science, NIT Rourkela
+
+
+Repo Structure details
+
+FungiProt-AI/
+├── fungiprot_pipeline.py                          # Standalone one-file end-to-end runner (FASTA -> HTML/CSV/JSON/MD)
+├── requirements.txt                               # Python dependencies for pip install
+├── .gitignore                                     # Excludes heavy databases/, embeddings/, features/, *.joblib weights
+├── README.md                                      # GitHub project overview & quick-start guide
+├── SOFTWARE_AND_DATABASES.txt                     # Exact tool versions, install sources & database links
+├── PROJECT_DOCUMENTATION.txt                      # Full technical write-up, problem statement & outputs (above)
+│
+├── app/
+│   └── streamlit_app.py                           # Interactive web UI (FASTA upload, ensemble metrics, downloads)
+│
+├── config/
+│   └── pipeline_config.yaml                       # Pipeline configuration parameters
+│
+├── scripts/                                       # Modular pipeline stages (development, training & screening)
+│   ├── 01_validate_and_features.py                # FASTA validation + 437 physicochemical descriptors
+│   ├── 02_build_training_dataset.py               # Builds Swiss-Prot fungal training dataset & labels
+│   ├── 02b_enrich_phibase_labels.py               # Integrates PHI-base v5.0 effector/virulence labels
+│   ├── 03_extract_esm2_embeddings.py              # GPU ESM-2 (650M) embedding extraction
+│   ├── 04_train_models.py                         # Trains Model 1 (XGBoost + OvR Logistic Regression)
+│   ├── 04b_train_model2_mlp.py                    # Trains Model 2 (PyTorch GPU MLPs)
+│   ├── 04c_build_ensemble.py                      # Optimizes OOF blend weights & saves ensemble_config.joblib
+│   ├── 05_predict_protein.py                      # Modular inference + BLASTp/HMMER + full HTML report
+│   ├── 06_screen_uncharacterized_proteome.py      # Full-proteome batch screen (M. oryzae 70-15)
+│   └── test_esm2_gpu.py                           # Quick GPU sanity check for ESM-2 loading
+│
+├── jobs/                                          # HPC helper shell scripts
+│   ├── launch_gpu_job.sh                          # Launches GPU embedding/training jobs
+│   ├── run_blastp.sh                              # Runs NCBI BLASTp against Swiss-Prot Fungi
+│   ├── run_hmmer.sh                               # Runs HMMER hmmscan against Pfam-A
+│   └── run_mmseqs_cluster.sh                      # Runs MMseqs2 40%-ID clustering for GroupKFold
+│
+├── data/
+│   ├── raw/
+│   │   └── m_oryzae_70_15_proteome.fasta          # Complete Magnaporthe oryzae 70-15 proteome (tracked on GitHub)
+│   └── reference/
+│       ├── fungi_training_labels.parquet          # Curated labels & MMseqs2 cluster IDs
+│       ├── fungi_training_sequences.fasta         # Swiss-Prot fungal training sequences
+│       └── fungi_training_sequences_verified.fasta# Verified filtered training sequences
+│
+├── examples/
+│   └── ten_sample_benchmark/                      # 10-sample diverse test suite (tracked on GitHub)
+│       ├── ten_diverse_samples.fasta              # 10 curated proteins across all compartments/effectors
+│       └── results/
+│           ├── FungiProt_Report.html              # Interactive report for all 10 samples
+│           ├── FungiProt_Report.md                # Markdown report
+│           ├── predictions_summary.csv            # Flat summary table
+│           ├── predictions_detailed.json          # Full structured predictions
+│           ├── query_blastp.tsv                   # Raw BLASTp hits
+│           ├── query_clean.fasta                  # Validated query FASTA
+│           └── query_pfam.domtblout               # Raw HMMER Pfam-A hits
+│
+├── models/                                        # [Local, *.joblib ignored] Model 1 (XGBoost + OvR LR)
+├── model2/                                        # Model 2 (PyTorch MLP) metrics tracked; *.joblib ignored
+│   ├── comparison_report.json                     # Model 1 vs Model 2 comparison metrics
+│   └── training_cv_metrics.json                   # Model 2 5-fold GroupKFold metrics
+├── ensemble_model/                                # Ensemble metrics tracked; *.joblib ignored
+│   └── ensemble_benchmark.json                    # Final OOF blend weights & CV scores
+│
+├── results/
+│   ├── training_cv_metrics.json                   # Model 1 5-fold GroupKFold metrics
+│   └── m_oryzae_uncharacterized_screen/           # Results from 4,068 uncharacterized M. oryzae proteins
+│       ├── screen_summary_stats.json              # Counts, localization breakdown & runtime
+│       ├── top_effector_and_secretome_candidates.csv # 177 prioritized candidates (140 Effector + 37 Cys-Rich)
+│       ├── predictions_summary.csv                # Full 4,068-protein summary table
+│       ├── predictions_detailed.json              # Full 4,068-protein detailed JSON
+│       ├── FungiProt_Report.md                    # Markdown summary
+│       ├── FungiProt_Report.html                  # Full 4,068-protein HTML report
+│       └── Top_Candidates_Report.html             # Fast HTML report of the 177 prioritized candidates
+│
+├── databases/                                     # [Local only, ignored] Swiss-Prot BLAST DB, Pfam-A, GO, pfam2go
+├── embeddings/                                    # [Local only, ignored] Cached ESM-2 650M embeddings
+├── features/                                      # [Local only, ignored] Cached 437 physicochemical features
+└── logs/                                          # [Local only, ignored] Background training/screening logs
